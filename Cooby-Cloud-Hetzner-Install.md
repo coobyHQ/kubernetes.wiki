@@ -43,7 +43,7 @@ Deploying a cluster is as easy as:
 ```
 $ hetzner-kube cluster create --name cooby-kube --ssh-key cooby-kube --worker-server-type cx21 --nodes 3 --cloud-init cloud-config
 ```
-This will create three servers, 2 (workers) of type CX21 and 1 (master) of type CX11 in your account.
+This will create 3 servers, 2 (workers) of type CX21 and 1 (master) of type CX11 in your account.
 
 ## Access Kubectl Commands
 In order to do anything with the cluster, you’ll need to ```ssh``` to the master to get access to the ```kubectl``` command or setup your local machine to use kubectl with ```cluster kubeconfig```. To use kubectl on you local machine first install kubectl:
