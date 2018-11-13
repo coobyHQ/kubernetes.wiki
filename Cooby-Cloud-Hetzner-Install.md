@@ -5,6 +5,7 @@ In this document, we'll describe the setup of [Kubernetes](https://kubernetes.io
 * [Helm](https://helm.sh/) installed (with RBAC)
 * [nginx-ingress-controller](https://github.com/kubernetes/ingress-nginx)
 * [CrunchyData](https://www.crunchydata.com/) Postgres /w replicas on OpenEBS
+* [Rancher 2.x](https://rancher.com/) Hetzner cluster management
 
 ## Install and Configure Hetzner Cloud
 
