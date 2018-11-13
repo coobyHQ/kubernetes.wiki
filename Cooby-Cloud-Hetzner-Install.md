@@ -7,7 +7,7 @@ In this document, we'll describe the setup of [Kubernetes](https://kubernetes.io
 * [CrunchyData](https://www.crunchydata.com/) Postgres /w replicas on OpenEBS
 * [Rancher 2.x](https://rancher.com/) Hetzner cluster management
 * Loadbalancing and DNS Setup
-* Cert-Manager & Let's Encrypt functionality
+* Cert-Manager and Let's Encrypt functionality
 
 ## Install and Configure Hetzner Cloud
 
