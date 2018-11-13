@@ -6,7 +6,8 @@ In this document, we'll describe the setup of [Kubernetes](https://kubernetes.io
 * [nginx-ingress-controller](https://github.com/kubernetes/ingress-nginx)
 * [CrunchyData](https://www.crunchydata.com/) Postgres /w replicas on OpenEBS
 * [Rancher 2.x](https://rancher.com/) Hetzner cluster management
-* Loadbalancing and Cert-Manager / Let's Encrypt functionality
+* Loadbalancing and DNS Setup
+* Cert-Manager / Let's Encrypt functionality
 
 ## Install and Configure Hetzner Cloud
 
@@ -171,6 +172,7 @@ This will install an ingress controller.
 
 ## Setup Rancher 2.x and Hetzner Node Plugin
 
-## Loadbalancing with Ingresses on Hetzner
+## Loadbalancing / DNS with Ingresses on Hetzner
 
 ## Cert-Manager and Let's Encrypt Installation
+
