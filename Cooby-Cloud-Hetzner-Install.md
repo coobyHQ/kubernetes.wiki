@@ -61,7 +61,7 @@ $ hetzner-kube cluster kubeconfig --name cooby-kube
 **Note**: Once the the cluster has been created and ```kubectl``` is functional, run ```kubectl get nodes``` and get the IP addresses of all nodes. Login to each node via ssh and run ```apt-get install open-iscsi```. This will ensure the proper iscsi-initiator is setup on all nodes. You should be able to ```ssh root@<nodeIP>```. If not, you may need to ```ssh-copy-id -i ~/.ssh/id_rsa.pub root@<nodeIP>```. 
 
 ## Deploying OpenEBS
-OpenEBS is a container native storage provider, which supports dynamic storage provisioning, which allows creating persistent volume claims to be automatically bound by created persistent volumes. On Hetzner Cloud, the installation is straight-forward:
+OpenEBS is a container native storage provider, which supports dynamic storage provisioning, which allows creating persistent volume claims to be automatically bound by created persistent volumes. In plain English it means containerized storage like a containerized application. i.e. No more separate and expensive SAN/NAS devices. Resilient, local storage the servers themselves. On Hetzner Cloud, the installation is straight-forward:
 ```
 $ kubectl apply -f https://raw.githubusercontent.com/openebs/openebs/master/k8s/openebs-operator.yaml
 $ kubectl apply -f https://raw.githubusercontent.com/openebs/openebs/master/k8s/openebs-storageclasses.yaml
