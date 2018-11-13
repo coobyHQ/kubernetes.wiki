@@ -1,6 +1,6 @@
 # Introduction
 In this document, we'll describe the setup of [Kubernetes](https://kubernetes.io/) on [Hetzner Cloud](https://www.hetzner.de/cloud). The final cluster will have:
-* 2 basic Kubernetes clusters up and running 
+* Basic Kubernetes clusters up and running 
 * [OpenEBS](https://www.openebs.io/) as dynamic storage provider
 * [Helm](https://helm.sh/) installed (with RBAC)
 * [nginx-ingress-controller](https://github.com/kubernetes/ingress-nginx)
@@ -57,6 +57,7 @@ Then issue the command:
 ```
 $ hetzner-kube cluster kubeconfig --name cooby-kube
 ```
+**Note**: Once the the cluster has been created and kubectl is functional, run ```kubectl get nodes``` and get the IP addresses of all nodes. Login to each node via ssh and run ```apt-get install open-iscsi```. This will ensure the proper iscsi-initiator is setup on all nodes. You should be able to ```ssh root@<nodeIP>```. If not, you may need to ```ssh-copy-id -i ~/.ssh/id_rsa.pub root@<nodeIP>```. 
 
 ## Deploying OpenEBS
 OpenEBS is a container native storage provider, which supports dynamic storage provisioning, which allows creating persistent volume claims to be automatically bound by created persistent volumes. On Hetzner Cloud, the installation is straight-forward:
