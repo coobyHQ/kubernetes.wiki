@@ -17,3 +17,4 @@ $ chmod a+x ./hetzner-kube-linux-amd64
 $ sudo mv ./hetzner-kube-linux-amd64 /usr/local/bin
 ```
 
+In [Hetzner Cloud Console](https://console.hetzner.cloud/) create a new project “cooby-kube” and add an API token “cooby-kube”. Copy the token and run:
