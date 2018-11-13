@@ -29,3 +29,16 @@ $ hetzner-kube ssh-key add --name cooby-kube
 And we are ready to go!
 
 ## Deploy Cooby Cluster
+
+We'll create a special file called ```cloud-config``` that gets executed while creating the cluster. This file removes iscsi-initiator from the nodes as they are created. We will ```apt-get install open-iscsi``` again on each node later on. This eliminates the iscsi-initiator conflict between Ubuntu, Kubernetes and OpenESB.
+```
+#cloud-config
+runcmd:
+ - [ service, iscsid, stop ]
+ - [ apt, remove,-y, open-iscsi ]
+```  
+
+Deploying a cluster is as easy as:
+```
+$ hetzner-kube cluster create --name cooby-kube --ssh-key cooby-kube --worker-server-type cx21 --nodes 3 --cloud-init cloud-config
+```
