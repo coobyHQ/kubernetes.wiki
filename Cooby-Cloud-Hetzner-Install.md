@@ -46,7 +46,7 @@ $ hetzner-kube cluster create --name cooby-kube --ssh-key cooby-kube --worker-se
 This will create 3 servers, 2 (workers) of type CX21 and 1 (master) of type CX11 in your account.
 
 ## Access Kubectl Commands
-In order to do anything with the cluster, you’ll need to ```ssh``` to the master to get access to the ```kubectl``` command or setup your local machine to use kubectl with ```cluster kubeconfig```. To use kubectl on you local machine first install kubectl:
+In order to do anything with the cluster, you’ll need to ```ssh``` to the master to get access to the ```kubectl``` command or setup your local machine to use kubectl with ```cluster kubeconfig```. To use ```kubectl``` on you local machine first install kubectl:
 ```
 $ curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
 $ sudo touch /etc/apt/sources.list.d/kubernetes.list
