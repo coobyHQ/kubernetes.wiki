@@ -22,3 +22,10 @@ In [Hetzner Cloud Console](https://console.hetzner.cloud/) create a new project 
 $ hetzner-kube context add cooby-kube
 Token: <PASTE TOKEN HERE>
 ```
+And finally, add your SSH key (assuming you already have one in ```~/.ssh/id_rsa.pub```) using:
+```
+$ hetzner-kube ssh-key add --name cooby-kube
+```
+And we are ready to go!
+
+## Deploy Cooby Cluster
