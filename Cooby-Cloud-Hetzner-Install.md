@@ -6,6 +6,6 @@ In this document, we'll describe the setup of [Kubernetes](https://kubernetes.io
 * [nginx-ingress-controller](https://github.com/kubernetes/ingress-nginx)
 * [CrunchyData](https://www.crunchydata.com/) Postgres /w replicas on OpenEBS
 
-** Install and Configure Hetzner Cloud
+## Install and Configure Hetzner Cloud
 
 In a shell run:
