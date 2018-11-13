@@ -165,7 +165,7 @@ And now we can install a lot of helm charts. Like this:
 ```
 helm install --name ingress --set rbac.create=true,controller.kind=DaemonSet,controller.service.type=ClusterIP stable/nginx-ingress
 ```
-This will install an ingress controller
+This will install an ingress controller.
 
 ## CrunchData Postgres Installation
 
