@@ -1,7 +1,7 @@
 # Introduction
 Kubernetes has a myriad of options available with a lot of options trying to lock you in. We’ll cover a few of them briefly here and explain why we didn’t choose them. [Minikube](https://kubernetes.io/docs/getting-started-guides/minikube/) is the best way to get started with a local Kubernetes installation. Make sure you have a **minimum of three nodes** setup for these instructions to work.
 
-This guide will take you from bare metal servers to a 3 node Kubernetes cluster, a custom PVC/PV storage class using OpenEBS, Crunchy-Postgres /w replicas and Helm. Cooby Extras is where new configurations like Cert-Manager, MayaOnline, Private Docker Registry, Gitlab CI/CD integration, Odoo Operator, Dockery-Odoo, Metallb, Ambassador/Envoy and Rancher 2.x will be placed. Helpful tips and bugs I ran into are sprinkled throughout their respective sections.
+This guide will take you from bare metal servers to a 3 node Kubernetes cluster, a custom PVC/PV storage class using OpenEBS, Crunchy-Postgres /w replicas and Helm. Cooby Extras is where new configurations like Cert-Manager, MayaOnline, Private Docker Registry, Gitlab CI/CD integration, Odoo Operator, Dockery-Odoo, and Rancher 2.x will be placed. Helpful tips and bugs I ran into are sprinkled throughout their respective sections. Loadbalancing will be addressed in the Hetzner installation document.
 
 ## Goals for this Cluster:
 * First-class SSL support with LetsEncrypt so we can easily deploy new apps with SSL using just annotations.
