@@ -126,3 +126,44 @@ $ kubectl exec -it <pod-name> -- bash
 root@pod:/# echo "hello world" > /usr/share/nginx/html/index.html
 root@pod:/# exit
 ```
+Now you can kill the pods by:
+```
+$ kubectl delete pod -l app=nginx
+```
+And wait until they are re-scheduled again. Because of the persistent volume mounted in ```/usr/share/nginx/html``` the data is available, even when pods are killed.
+
+## Helm and Ingress
+As Hetzner does not have a cloud provider for load balancers, we will use [nginx-ingress-controller](https://github.com/kubernetes/ingress-nginx) for traffic routing.
+
+First, we install a helm, respecting RBAC:
+```
+$ curl https://raw.githubusercontent.com/kubernetes/helm/master/scripts/get | bash
+
+$ echo "apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: tiller
+  namespace: kube-system
+---
+apiVersion: rbac.authorization.k8s.io/v1beta1
+kind: ClusterRoleBinding
+metadata:
+  name: tiller
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: tiller
+    namespace: kube-system
+" | kubectl apply -f -
+
+$ helm init --service-account tiller
+```
+And now we can install a lot of helm charts. Like this:
+```
+helm install --name ingress --set rbac.create=true,controller.kind=DaemonSet,controller.service.type=ClusterIP stable/nginx-ingress
+```
+This will install an ingress controller
+
