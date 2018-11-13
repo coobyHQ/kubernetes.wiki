@@ -11,3 +11,9 @@ In this document, we'll describe the setup of [Kubernetes](https://kubernetes.io
 ## Install and Configure Hetzner Cloud
 
 In a shell run:
+```
+$ wget https://github.com/xetys/hetzner-kube/releases/download/0.3.1/hetzner-kube-linux-amd64
+$ chmod a+x ./hetzner-kube-linux-amd64
+$ sudo mv ./hetzner-kube-linux-amd64 /usr/local/bin
+```
+
