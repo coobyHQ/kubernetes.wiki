@@ -42,3 +42,86 @@ Deploying a cluster is as easy as:
 ```
 $ hetzner-kube cluster create --name cooby-kube --ssh-key cooby-kube --worker-server-type cx21 --nodes 3 --cloud-init cloud-config
 ```
+This will create three servers, 2 (workers) of type CX21 and 1 (master) of type CX11 in your account.
+
+## Access Kubectl Commands
+In order to do anything with the cluster, you’ll need to ```ssh``` to the master to get access to the ```kubectl``` command or setup your local machine to use kubectl with ```cluster kubeconfig```. To use kubectl on you local machine first install kubectl:
+```
+$ curl -s https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo apt-key add -
+$ sudo touch /etc/apt/sources.list.d/kubernetes.list
+$ echo "deb http://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee -a /etc/apt/sources.list.d/kubernetes.list
+$ sudo apt-get update
+$ sudo apt-get install -y kubectl
+```
+Then issue the command:
+```
+$ hetzner-kube cluster kubeconfig --name cooby-kube
+```
+
+## Deploying OpenEBS
+OpenEBS is a container native storage provider, which supports dynamic storage provisioning, which allows creating persistent volume claims to be automatically bound by created persistent volumes. On Hetzner Cloud, the installation is straight-forward:
+```
+$ kubectl apply -f https://raw.githubusercontent.com/openebs/openebs/master/k8s/openebs-operator.yaml
+$ kubectl apply -f https://raw.githubusercontent.com/openebs/openebs/master/k8s/openebs-storageclasses.yaml
+```
+You can check the status using ```kubectl get pod``` and watch maya, and the operator starts running.
+
+## Test the Storage
+First we define a ```PersistentVolumeClaim```, ```Deployment``` and ```Service``` in a file ```nginx.yaml```:
+```
+echo "apiVersion: v1
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: nginx
+spec:
+  storageClassName: openebs-standalone
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 100m
+---
+apiVersion: extensions/v1beta1
+kind: Deployment
+metadata:
+  name: nginx
+spec:
+  replicas: 2
+  template:
+    metadata:
+      name: nginx
+      labels:
+        app: nginx
+    spec:
+      containers:
+      - name: nginx
+        image: nginx
+        ports:
+        - containerPort: 80
+        volumeMounts:
+          - name: html
+            mountPath: /usr/share/nginx/html
+      volumes:
+        - name: html
+          persistentVolumeClaim:
+            claimName: nginx
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  ports:
+    - port: 80
+  selector:
+    app: nginx
+  type: NodePort
+" | kubectl apply -f -
+```
+Get the exact pod name of one nginx pod from ```kubectl get pod``` and run:
+```
+$ kubectl exec -it <pod-name> -- bash
+root@pod:/# echo "hello world" > /usr/share/nginx/html/index.html
+root@pod:/# exit
+```
