@@ -14,7 +14,7 @@ In a shell from a remote Linux terminal run:
 ```
 $ wget https://github.com/xetys/hetzner-kube/releases/download/0.3.1/hetzner-kube-linux-amd64
 $ chmod a+x ./hetzner-kube-linux-amd64
-$ sudo mv ./hetzner-kube-linux-amd64 /usr/local/bin
+$ sudo mv ./hetzner-kube-linux-amd64 /usr/local/bin/hetzner-kube
 ```
 
 In [Hetzner Cloud Console](https://console.hetzner.cloud/) create a new project “cooby-kube” and add an API token “cooby-kube”. Copy the token and run:
