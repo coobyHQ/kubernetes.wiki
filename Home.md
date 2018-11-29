@@ -9,10 +9,10 @@ If you intend to use Hetzner as your hosting provider this blog post brings you 
 
 
 ## Wiki content
-[Acme-DNS-Server](/Acme-DNS-Server "Letsencrypt for wildcard certs")
+[Acme-DNS-Server](/wiki/Acme-DNS-Server "Letsencrypt for wildcard certs")
 
-[Cooby-Cloud-Extras](/Cooby-Cloud-Extras "Docker Registry")
+[Cooby-Cloud-Extras](Cooby-Cloud-Extras "Docker Registry")
 
 
-
+[Cooby-Cloud-General-Install](/coobyHQ/kubernetes/wiki/Cooby-Cloud-General-Install "Overview of Options")
 
