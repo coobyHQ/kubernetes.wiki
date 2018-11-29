@@ -17,4 +17,6 @@ If you intend to use Hetzner as your hosting provider this [blog post](https://c
 
 [Cooby-Cloud-Hetzner-Install](Cooby-Cloud-Hetzner-Install "Cooby-Cloud-Hetzner-Install")
 
+[Odoo-Deployment-on-K8s](Odoo-Deployment-on-K8s "To be done") To be done
+
 [Odoo-Dev-Pipeline](Odoo-Dev-Pipeline "To be done") To be done
